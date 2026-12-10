@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Roluri și permisiuni</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Roluri și permisiuni</h1>
+      <p>Folosește conturi diferite pentru a compara aceleași operații protejate.</p>
+      <section aria-label="Client de browser">
+        <form id="login">
+          <label>Cont<select id="email">
+              <option>ada@example.test</option>
+              <option>mira@example.test</option>
+              <option>alex@example.test</option>
+            </select>
+          </label>
+          <label>Parolă<input id="password" type="password" value="correct horse">
+          </label>
+          <button id="login-button">Autentifică-te</button>
+        </form>
+        <output id="state" role="status">Fără token</output>
+        <div class="actions">
+          <button type="button" id="me" >Utilizator curent</button>
+          <button type="button" id="revoke" >Revocă tokenul</button>
+          <button type="button" id="forget" >Elimină tokenul local</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="reports" >Rapoarte</button>
+          <button type="button" id="resolve" >Rezolvă raportul r1</button>
+          <button type="button" id="admin" >Administrare: utilizatori</button>
+        </div>
+      </section>
+      <section>
+        <h2>Răspunsuri</h2>
+        <button type="button" id="clear" >Șterge răspunsurile</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

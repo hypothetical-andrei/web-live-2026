@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Password and authenticator</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Password → authenticator → API</h1>
+      <p>
+        Local demo: Mira uses <code>violet meadow quiet river</code>. First
+        login enrolls an authenticator app. Restarting the server clears
+        enrollment; reloading the page does not.
+      </p>
+      <form id="login">
+        <label
+          >User
+          <input id="username" value="mira" autocomplete="username" /></label
+        ><label
+          >Password
+          <input
+            id="password"
+            type="password"
+            value="violet meadow quiet river"
+            autocomplete="current-password" /></label
+        ><button>Verify password</button>
+      </form>
+      <section id="enrollment" hidden>
+        <h2>Enroll your authenticator</h2>
+        <p>
+          Scan the QR code with an authenticator app, or add this setup key
+          manually as a time-based account: SHA1, six digits, 30 seconds.
+          Confirm with a code from the app. Keep the setup key private.
+        </p>
+        <img
+          id="qr"
+          alt="Authenticator enrollment QR code"
+          width="256"
+          height="256"
+        />
+        <p>Setup key: <code id="secret"></code></p>
+      </section>
+      <form id="verify" hidden>
+        <label
+          >Authenticator code
+          <input
+            id="code"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            required /></label
+        ><button>Complete MFA</button>
+      </form>
+      <section>
+        <button id="me">Call /api/me</button
+        ><button id="cats">Call /api/cats</button
+        ><button id="logout">Revoke token</button>
+      </section>
+      <p>
+        Codes change every 30 seconds. After using a code, wait for the next one
+        before logging in again. Five failed password/code attempts lock this
+        demo account for 30 seconds. A new password step replaces the pending
+        challenge.
+      </p>
+      <pre id="result" aria-live="polite"></pre>
+    </main>
+  </body>
+</html>

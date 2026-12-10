@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Profile security audit</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Profile security audit</h1>
+      <p>Search and edit the supplied profile. Compare cookie requests with and without a CSRF token.</p>
+      <section aria-label="Browser client">
+        <form id="search">
+          <label>Name contains<input id="term" type="text" value="Alice">
+          </label>
+          <button>Search</button>
+        </form>
+        <label>Authentication<select id="auth">
+            <option value="bearer">Bearer fixture</option>
+            <option value="cookie">Cookie fixture</option>
+          </select>
+        </label>
+        <form id="edit">
+          <label>Biography<textarea id="biography">Web student</textarea>
+          </label>
+          <label>CSRF token<input id="csrf" type="text" value="csrf-alice-constant-token">
+          </label>
+          <label class="check">
+            <input id="include-csrf" type="checkbox" checked>Include CSRF header</label>
+          <button>Save biography</button>
+        </form>
+        <button type="button" id="preview" >Preview profile</button>
+        <p>The preview is sandboxed; inspect the HTML response to compare unsafe and escaped output.</p>
+        <iframe id="profile" title="Profile preview" sandbox>
+        </iframe>
+      </section>
+      <section>
+        <h2>Responses</h2>
+        <button type="button" id="clear" >Clear responses</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

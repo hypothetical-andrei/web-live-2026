@@ -1,0 +1,79 @@
+$CATEGORY: Web Technologies/Unit 09/Intermezzo 1
+
+::u09-i1-route-id::Who owns the note ID on `/notes/n-7/edit`? {
+~The Vite build command #Incorrect. Tooling does not own runtime identity.
+~The form body even if it disagrees #Incorrect. The body must not override path identity.
+=The matched URL path parameter #Correct. The route identifies the resource.
+~A duplicated component state variable #Incorrect. That creates a second authority.
+}
+
+::u09-i1-link::Which mechanism is preferred for ordinary user-visible navigation? {
+~A database trigger #Incorrect. Persistence does not navigate browsers.
+~An onClick attached to a div #Incorrect. It loses native link behavior.
+~A component state boolean only #Incorrect. It leaves the URL unchanged.
+=A semantic Link or anchor #Correct. It preserves browser navigation semantics.
+}
+
+::u09-i1-direct-load::A detail route that works only after clicking from the list has sufficient deep-link evidence. {FALSE #Incorrect. Refresh or load the detail URL directly. #Correct. Refresh or load the detail URL directly.}
+
+::u09-i1-layout-query::A notes layout has an Outlet, and the list URL contains filter, sort and page. Which statement is correct? {
+=The Outlet renders the matched child, and query parameters let a fresh page load reconstruct list choices. #Correct. Nested routes compose the screen; the URL carries reloadable choices.
+~Every child route renders simultaneously in the Outlet. #Incorrect. Each Outlet renders the matched child at that nesting level.
+~useState alone preserves list choices after a full reload. #Incorrect. Component memory is recreated when the document reloads.
+~Changing the filter should always keep an out-of-range page. #Incorrect. Resetting the page avoids a stale position after filtering.
+}
+
+$CATEGORY: Web Technologies/Unit 09/Intermezzo 2
+
+::u09-i2-confirmation::When should a create form navigate to the new detail route? {
+~Only after discarding the response #Incorrect. The response supplies authoritative data.
+=After the server confirms creation and returns the resource identity #Correct. Navigation follows authoritative success.
+~Whenever the local draft becomes nonblank #Incorrect. Valid intent is not confirmed persistence.
+~Immediately when the submit button is clicked #Incorrect. The request may fail.
+}
+
+::u09-i2-failure::What should happen to a retryable draft after submission failure? {
+~Copy it into confirmed server state #Incorrect. Failure did not confirm it.
+=Preserve it and show an accessible failure state #Correct. The user can correct or retry.
+~Replace it with an empty string immediately #Incorrect. This loses user work.
+~Put it into the URL path automatically #Incorrect. Draft text is not resource identity.
+}
+
+::u09-i2-adapter::Which concern belongs in an HTTP adapter rather than a presentation component? {
+~Choosing the current input text #Incorrect. That is local controlled state.
+~Rendering the form label #Incorrect. That is presentation semantics.
+~Declaring the React route tree #Incorrect. Routing is a separate client concern.
+=Interpreting status and unwrapping the API response envelope #Correct. The UI receives domain-shaped operations.
+}
+
+::u09-i2-storage-hook::Two calls to useLocalStorage use different keys: one for list preferences and one for compact mode. Which statement is correct? {
+=They reuse persistence logic but keep independent React state; reopening can restore each saved value in the same browser origin. #Correct. The hook reads storage on mount; its calls do not share a React state variable.
+~Calling the same hook automatically creates one shared state value. #Incorrect. Each hook call owns its state; sharing logic is different from sharing state.
+~The saved preferences travel with any copied URL. #Incorrect. localStorage belongs to this browser origin, not to the URL query.
+~Storage writes cannot fail. #Incorrect. Access policy and storage limits can prevent persistence; the page must still work in memory.
+}
+
+$CATEGORY: Web Technologies/Unit 09/Intermezzo 3
+
+::u09-i3-deep-link::What must happen before React Router can match a direct `/notes/42` request? {
+~The missing asset handler must return status 200. #Incorrect. Asset misses remain misses.
+=The production server must deliver the SPA document for that navigation candidate. #Correct. The bundle must load before client matching.
+~The API must return the note as HTML automatically. #Incorrect. API and document delivery are separate.
+~The browser must first visit `/notes`. #Incorrect. A valid deep link initializes directly.
+}
+
+::u09-i3-asset-fallback::Should `/assets/missing.js` receive `index.html` from the SPA fallback? {
+~Yes; every GET must receive the index. #Incorrect. Universal fallback breaks asset semantics.
+~Only after changing the method to POST. #Incorrect. Mutations are not document navigation candidates.
+~Yes, but only with JSON content type. #Incorrect. That still misrepresents the missing script.
+=No; it should remain a missing static asset response. #Correct. HTML would disguise the failure.
+}
+
+::u09-i3-catchall::The server SPA fallback and React client catch-all perform the same job. {FALSE #Incorrect. One delivers the document; the other renders an in-app not-found view. #Correct. One delivers the document; the other renders an in-app not-found view.}
+
+::u09-i3-router-type::The browser opens /hash/#/notes/42 in an app using HashRouter. Which document path reaches the HTTP server? {
+=/hash/ #Correct. The fragment stays in the browser; React reads it after loading the document.
+~/hash/#/notes/42 #Incorrect. URL fragments are not sent in the HTTP request.
+~/notes/42 #Incorrect. That is the client route inside the fragment, not the document path.
+~No request at all on a full reload #Incorrect. The browser still requests the HTML document and assets.
+}

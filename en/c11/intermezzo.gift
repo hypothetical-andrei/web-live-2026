@@ -1,0 +1,89 @@
+$CATEGORY: Web Technologies/Unit 11/Intermezzo 1
+
+::u11-i1-principal-source::In the local Bearer-token examples, which source establishes the current user’s role for a protected request? {
+~The role field in the JSON body #Incorrect. The caller can edit this field.
+=The current server-side account loaded after credential verification #Correct. Identity and roles come from verified server data.
+~The visibility of an administration button #Incorrect. The UI is not an enforcement boundary.
+~The Origin header alone #Incorrect. An origin does not authenticate a user.
+}
+
+::u11-i1-revocation::An API checks each opaque token against server-side state on every request. A token is revoked after one successful request. What should the next protected request with that token receive? {
+~200 because an earlier request succeeded #Incorrect. A previous success does not authenticate a later request.
+~403 because the user owns no cats #Incorrect. Invalid authentication is distinct from a resource denial.
+~200 if the body contains the correct user ID #Incorrect. A client identity claim cannot restore a revoked credential.
+=401 because the credential is no longer acceptable #Correct. Revocation is checked again on the next request.
+}
+
+::u11-i1-reload::A SPA stores its only Bearer token in page memory. Reloading loses that token and no replacement is issued. What follows? {
+=The SPA can no longer present the token, but the server record may still be valid #Correct. Losing a client copy and revoking a server record are different events.
+~The token is automatically revoked on the server #Incorrect. Reload does not call the revocation endpoint.
+~The server must accept a role from local storage instead #Incorrect. Preferences and client claims are not credentials.
+~The next request is authenticated by the previous page’s success #Incorrect. Every protected request needs an acceptable credential.
+}
+
+::u11-i1-expiry-boundary::A token has expiresAt at 12\:00\:00. The server clock is exactly 12\:00\:00 when the request is checked. The account is enabled and the token is not revoked. How should the example’s authentication middleware respond? {
+~Accept it until the browser’s countdown finishes #Incorrect. The browser does not enforce server credential validity.
+~Return 403 because ownership has expired #Incorrect. This failure concerns authentication, before ownership checks.
+=Return 401 because expiry at the current time is already reached #Correct. The token is valid only while expiresAt is later than the server’s current time.
+~Accept it because only times after expiresAt are invalid #Incorrect. The exact expiry boundary is also rejected.
+}
+
+$CATEGORY: Web Technologies/Unit 11/Intermezzo 2
+
+::u11-i2-composition::member grants cats\:read. cat-admin inherits member and grants cats\:edit\:own. auditor grants audit\:read. What does assigning cat-admin and auditor grant? {
+~Permission to edit every cat #Incorrect. An own-scoped grant is not an any-scoped grant.
+~Only audit\:read because the last role replaces the first #Incorrect. This example unions roles rather than replacing them.
+~Any permission whose name contains admin #Incorrect. Role names are not wildcard privilege rules.
+=The union of cats\:read, cats\:edit\:own and audit\:read #Correct. Composition combines explicit grants without creating new scope.
+}
+
+::u11-i2-ownership::Alex has cats\:edit\:own. The cat loaded from server storage belongs to Mira, but the PATCH body claims ownerId is Alex. May the rename proceed? {
+~Yes, because the body supplies the caller’s owner ID #Incorrect. The body is an untrusted claim, not an ownership transfer.
+=No; compare the stored owner with the authenticated identity #Correct. The feature permission is present, but the required ownership relationship is absent.
+~Yes, because every cat administrator owns every cat #Incorrect. Administration is a capability, not ownership of all records.
+~Yes, if the rename button is visible #Incorrect. UI state cannot grant resource access.
+}
+
+::u11-i2-guard-order::An API router needs authentication, an optional router-wide role check, and permission/ownership checks for particular endpoints. Which order matches the lecture? {
+~Run the endpoint handler, then authenticate before returning JSON #Incorrect. The operation may already have changed data before denial.
+~Trust the SPA to perform role checks, then run only the handler #Incorrect. Clients cannot enforce the server’s access policy.
+=Start with router.use(authenticate), then the router-wide role guard if needed, then endpoint checks and handler #Correct. Identity is established before authorization, and denied checks stop the operation.
+~Check the body-supplied role before verifying the token #Incorrect. A role claim from the caller is not trusted identity.
+}
+
+::u11-i2-password-kdf::Why use an expensive salted KDF for passwords but SHA-256 for the cryptographically random 32-byte tokens in these examples? {
+=Human passwords invite offline guessing; the generated tokens already have high entropy #Correct. The storage choice follows how the secret was generated and attacked.
+~Salts are secret passwords for the database #Incorrect. Salts are stored with hashes and are not secret keys.
+~HTTPS makes token hashing unnecessary #Incorrect. TLS and protection of stored credentials solve different problems.
+~A fast unsalted hash is equally appropriate for human passwords #Incorrect. Offline guessing needs a deliberately expensive password derivation function.
+}
+
+$CATEGORY: Web Technologies/Unit 11/Intermezzo 3
+
+::u11-i3-mfa::An account already has an enrolled authenticator. The password verifies against its salted hash, but the authenticator code is wrong. What should happen in the two-factor flow? {
+~Issue an API token but hide the protected UI until a valid code arrives #Incorrect. An attacker can call the API directly with that token.
+~Accept the pending challenge ID as the API Bearer token #Incorrect. A challenge is not an access token.
+~Issue a token because salted password verification already provides both factors #Incorrect. Password hashing protects stored credentials; it does not prove possession of the authenticator.
+=Reject the code, count the failure and withhold the API token #Correct. Only successful second-factor verification completes authentication.
+}
+
+::u11-i3-oidc-token::A public SPA uses authorization code with PKCE and OpenID Connect. Which pair correctly completes the exchange and calls its REST API? {
+~Exchange the code using the PKCE verifier, then send the ID token as API Bearer #Incorrect. The verifier is appropriate, but the ID token is for the client’s login identity, not API access.
+=Exchange the code using the PKCE verifier, then send the API’s access token as Bearer #Correct. PKCE binds the code exchange; the API validates its intended access token separately.
+~Embed a confidential client secret in the SPA, then send the access token #Incorrect. A secret shipped to browsers cannot remain confidential; the public-client flow uses PKCE.
+~Send the authenticator code as API Bearer instead of exchanging the authorization code #Incorrect. The second-factor code completes provider authentication; it is not an API access token.
+}
+
+::u11-i3-transport-cors::A browser trusts the API’s HTTPS certificate. Its SPA origin is allowed by CORS and preflight succeeds. The actual request to a protected endpoint has no Bearer token. What should the API return? {
+~200 because HTTPS authenticates the user #Incorrect. Certificate verification authenticates the server endpoint, not the application user.
+~200 because a CORS allowlist grants the user access #Incorrect. CORS grants browser response sharing, not user permissions.
+=401; HTTPS and CORS do not replace user authentication #Correct. The browser may read the permitted-origin response, including this authentication denial.
+~A TLS failure because the request lacks an Authorization header #Incorrect. The TLS connection can succeed while the application rejects an unauthenticated request.
+}
+
+::u11-i3-audit-zap::Which pair correctly describes an authenticated request’s audit record and the separate vulnerable ZAP target? {
+=The audit queues a verified req.user identity and processing outcome before responding; ZAP supplies a request/response showing the reflected-XSS boundary #Correct. Audit history and vulnerability discovery have different purposes. Queueing a record does not guarantee fsync or client delivery.
+~The audit takes the actor from the request body; ZAP confirms that actor’s identity #Incorrect. The actor must come from authentication; a scanner does not establish application identity.
+~The audit records only successful requests after sending them; failed ownership checks should leave no event #Incorrect. The final middleware logs processing results before sending, including denials and sanitized failures.
+~Rotating audit files repairs reflected XSS, so the preview no longer needs output encoding #Incorrect. Retention manages log files; encoding addresses the separate HTML injection boundary.
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Operation audit trail</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Operation audit trail</h1>
+      <p>
+        The token stays in page memory. Reloading loses it. Local accounts: ada,
+        mira, alex. All use the same disposable password.
+      </p>
+      <form id="login">
+        <label
+          >User
+          <select id="username">
+            <option>ada</option>
+            <option selected>mira</option>
+            <option>alex</option>
+          </select></label
+        ><label
+          >Password
+          <input
+            id="password"
+            type="password"
+            value="violet meadow quiet river"
+            autocomplete="current-password" /></label
+        ><button>Log in</button>
+      </form>
+      <section>
+        <button id="me">Who am I?</button
+        ><button id="logout">Revoke token</button
+        ><button id="cats">List cats</button
+        ><label>New name <input id="name" value="Nova" maxlength="60" /></label
+        ><button id="rename1">Rename c1 (Mira)</button
+        ><button id="rename2">Rename c2 (Alex)</button
+        ><button id="audit">Read audit events</button>
+      </section>
+      <pre id="result" aria-live="polite"></pre>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+# Pași OWASP ZAP — ținta locală vulnerabilă
+
+1. Porniți ținta la `http://127.0.0.1:4307`. În ZAP Desktop, creați o sesiune nouă și folosiți inițial **Safe mode**. Din **Manual Explore**, lansați un browser prin proxy pentru acea adresă. Încărcați lista de pisici și deschideți previzualizările, astfel încât History să conțină cererile reale.
+2. Definiți un context care include doar `http://127\.0\.0\.1:4307/.*` și marcați-l în domeniul testării. Aceasta este o origine separată de celelalte exemple. Excludeți celelalte aplicații. Consultați [contextele](https://www.zaproxy.org/docs/desktop/start/features/contexts/).
+3. Inspectați răspunsul normal `/preview?name=Luna`. Numele apare în HTML, iar răspunsului nesigur îi lipsesc CSP și antetul împotriva încadrării. Analiza pasivă poate identifica antete absente, dar dovada XSS necesită o intrare de atac și interpretarea contextului rezultat.
+4. Treceți în **Protected mode** înainte de retrimitere sau testare activă: Safe mode blochează și retrimiterea cererilor. Verificați că doar această țintă de test este în domeniul permis. Rulați spider-ul tradițional și o scanare activă restrânsă. Formularul GET și legăturile expun parametrul scannerului. Ținta publică nu necesită configurarea credențialelor/sesiunii. [Modurile ZAP](https://www.zaproxy.org/docs/desktop/start/features/modes/).
+5. Inspectați o alertă XSS reflectat (regula **40012**). Deschideți cererea și răspunsul, identificați intrarea `name`, HTML-ul rezultat și dovada alertei. Folosiți marcajul DOM fără efecte distructive din README pentru confirmare manuală în browser. Protecția anti-clickjacking absentă (**10020**) este o constatare pasivă separată.
+6. Repetați aceeași intrare la `/preview-safe`. Este codificată ca text; răspunsul setează și CSP și X-Frame-Options. Separați repararea injectării de adăugarea unui strat suplimentar de protecție. Rutele rămase intenționat vulnerabile înseamnă că raportul întregii ținte va conține în continuare constatări.
+
+Consemnați: cerere → contextul răspunsului → execuție/risc observat → linie responsabilă → comparație sigură. Păstrați rapoartele local; pot conține cereri de atac și date introduse în timpul testării. Aplicația este de test și nu conține conturi reale. Scanarea activă trimite atacuri; limitați-o la această țintă locală autorizată.
+
+[Exemplul separat de audit](../06-audit-trail/) înregistrează rezultatele aplicației cu Winston. Nu este ținta vulnerabilă de scanare. Testele de proprietate și politică de afaceri rămân necesare chiar dacă scannerul nu găsește probleme.

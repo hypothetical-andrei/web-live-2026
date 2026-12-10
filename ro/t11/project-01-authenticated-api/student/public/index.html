@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Login și cereri protejate</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Login și cereri protejate</h1>
+      <p>Autentifică-te, cere profilul, apoi revocă tokenul și repetă cererea.</p>
+      <section aria-label="Client de browser">
+        <form id="login">
+          <label>Cont<select id="email">
+              <option>ada@example.test</option>
+              <option>mira@example.test</option>
+              <option>alex@example.test</option>
+            </select>
+          </label>
+          <label>Parolă<input id="password" type="password" value="correct horse">
+          </label>
+          <button id="login-button">Autentifică-te</button>
+        </form>
+        <output id="state" role="status">Fără token</output>
+        <div class="actions">
+          <button type="button" id="me" >Utilizator curent</button>
+          <button type="button" id="revoke" >Revocă tokenul</button>
+          <button type="button" id="forget" >Elimină tokenul local</button>
+        </div>
+      </section>
+      <section>
+        <h2>Răspunsuri</h2>
+        <button type="button" id="clear" >Șterge răspunsurile</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "lecture-router-types",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "npm run build && node --test check.test.js",
+    "start": "node server.js",
+    "start:fallback": "node server.js --fallback"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-router-dom": "7.18.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.0.5",
+    "vite": "8.2.1"
+  }
+}

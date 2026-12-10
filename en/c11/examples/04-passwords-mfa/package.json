@@ -1,0 +1,15 @@
+{
+  "name": "lecture-04-passwords-mfa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "passwords": "node example.mjs",
+    "test": "node --test check.test.mjs server.test.mjs"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "otpauth": "9.6.0",
+    "qrcode": "1.5.4"
+  }
+}

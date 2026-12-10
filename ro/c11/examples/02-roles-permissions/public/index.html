@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roluri și permisiuni</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Roluri și permisiuni</h1>
+      <p>
+        Tokenul rămâne doar în memoria paginii. Reîncărcarea paginii îl pierde.
+        Conturi locale: ada, mira, alex. Parola demonstrativă este aceeași
+        pentru toate.
+      </p>
+      <form id="login">
+        <label
+          >Utilizator
+          <select id="username">
+            <option>ada</option>
+            <option selected>mira</option>
+            <option>alex</option>
+          </select></label
+        ><label
+          >Parolă
+          <input
+            id="password"
+            type="password"
+            value="violet meadow quiet river"
+            autocomplete="current-password" /></label
+        ><button>Autentificați-vă</button>
+      </form>
+      <section>
+        <button id="me">Cine sunt?</button
+        ><button id="logout">Revocați tokenul</button
+        ><button id="caps">Permisiuni curente</button
+        ><button id="admin" hidden>Administrarea pisicilor</button
+        ><button id="audit" hidden>Citiți jurnalul</button
+        ><button id="force">Apelați direct ruta de administrare</button>
+      </section>
+      <pre id="result" aria-live="polite"></pre>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+$CATEGORY: Tehnologii web/Unitatea 10/Intermezzo 1
+
+::u10-i1-derived::Unde trebuie să existe în mod normal numărul elementelor necitite calculat din notificări? {
+~În starea globală mutabilă a modulului #Incorect. Aceasta distruge izolarea.
+=Ca valoare derivată sau selector #Corect. Notificările rămân autoritatea.
+~Ca stare sincronizată separat #Incorect. Aceasta creează două autorități.
+~În parametrul rutei #Incorect. Numărul nu este identitatea resursei.
+}
+
+::u10-i1-lift::Când trebuie ridicată starea? {
+~Ori de câte ori o componentă are stare #Incorect. Starea locală este adesea potrivită.
+~Pentru a evita scrierea proprietăților callback #Incorect. Callback-urile fac intenția explicită.
+~Ori de câte ori Redux este instalat #Incorect. Prezența unei dependențe nu stabilește proprietatea.
+=Când mai multe ramuri-surori au nevoie de un proprietar coordonat #Corect. Folosiți cel mai apropiat proprietar comun.
+}
+
+::u10-i1-reducer::Folosirea `useReducer` face automat starea globală la nivelul aplicației. {FALSE #Incorect. Proprietatea rămâne la componenta/provider-ul care îl apelează. #Corect. Proprietatea rămâne la componenta/provider-ul care îl apelează.}
+
+::u10-i1-context-reducer::Un provider de notificări apelează useReducer și oferă starea și dispatch prin Context. Lista și rezumatul citesc aceste contexte. Ce se întâmplă când lista trimite o acțiune de citire? {
+=Reducer-ul provider-ului calculează starea nouă, iar ambii consumatori citesc același rezultat. #Corect. Hook-urile consumatorilor citesc contextul; nu creează instanțe separate de reducer.
+~Fiecare consumator creează propria stare independentă de reducer. #Incorect. Provider-ul a apelat useReducer; ambii consumatori citesc valoarea oferită de el.
+~Context creează automat un lanț de middleware Redux. #Incorect. Context transmite valori și nu oferă middleware Redux.
+~Rezumatul trebuie să stocheze separat numărul necitit pentru sincronizare. #Incorect. Calculați numărul din elementele comune, fără duplicarea stării.
+}
+
+$CATEGORY: Tehnologii web/Unitatea 10/Intermezzo 2
+
+::u10-i2-redux-threshold::Care fapt susține cel mai puternic starea centralizată a aplicației? {
+=Entitățile normalizate sunt partajate între mai multe rute cu tranziții asincrone coordonate. #Corect. Acesta este un domeniu real de coordonare.
+~Echipa vrea să elimine fiecare proprietate. #Incorect. Proprietățile explicite rămân limite utile.
+~O ciornă de intrare este folosită de un singur formular. #Incorect. Păstrați-o local.
+~Aplicația are multe fișiere CSS. #Incorect. Dimensiunea stilurilor nu decide proprietatea stării.
+}
+
+::u10-i2-selector::Ce trebuie să facă în mod normal un selector? {
+=Să derive o vizualizare pentru citire din starea autoritativă a store-ului #Corect. Evită valorile sincronizate duplicate.
+~Să randeze JSX în interiorul slice-ului #Incorect. Prezentarea rămâne separată.
+~Să interpreteze coduri de stare HTTP brute #Incorect. Aceasta aparține limitei adaptorului.
+~Să modifice entitățile în timpul randării unei componente #Incorect. Citirile nu trebuie să schimbe starea.
+}
+
+::u10-i2-normalize::Fiecare tablou mic, folosit o singură dată, trebuie normalizat în ID-uri și entități. {FALSE #Incorect. Normalizați când identitatea și coordonarea mai multor vizualizări o justifică. #Corect. Normalizați când identitatea și coordonarea mai multor vizualizări o justifică.}
+
+::u10-i2-basic-slice::Într-un slice creat cu createSlice, ce afirmație separă corect codul nostru de codul generat de Toolkit? {
+~Toolkit deduce cum se adaugă și se citesc notificările din starea inițială #Incorect. Tranzițiile domeniului trebuie definite explicit.
+=Noi scriem reducerii pentru acțiuni; Toolkit generează creatorii de acțiuni și asamblează reducer-ul slice-ului #Corect. Immer permite actualizări de draft în acești reduceri.
+~Componentele trebuie să modifice direct tabloul items din store #Incorect. Componentele trimit acțiuni; reducerii calculează starea următoare.
+~Un adaptor de entități este necesar înainte ca un slice să poată modifica un tablou #Incorect. Tablourile simple și reducerii expliciți funcționează fără normalizare.
+}
+
+$CATEGORY: Tehnologii web/Unitatea 10/Intermezzo 3
+
+::u10-i3-request-id::De ce se înregistrează ID-ul cererii actuale în starea asincronă? {
+~Pentru a face fiecare cerere sincronă #Incorect. Identitatea nu blochează concurența.
+~Pentru a înlocui ID-urile resurselor serverului #Incorect. Identitatea cererii diferă de identitatea entității.
+~Pentru a evita orice gestionare a erorilor #Incorect. Eșecurile actuale trebuie reprezentate în continuare.
+=Pentru a împiedica soluționarea mai veche să suprascrie starea mai nouă #Corect. Numai proprietarul actual publică.
+}
+
+::u10-i3-adapter::Unde trebuie să existe căile fetch brute și interpretarea învelișului HTTP? {
+~În interiorul ID-urilor rutelor #Incorect. URL-urile dețin identitatea navigării.
+~În interiorul randării JSX #Incorect. Randarea trebuie să rămână pură.
+=Într-un adaptor injectat pentru efecte/API #Corect. Starea și prezentarea consumă operații în forma domeniului.
+~În interiorul fiecărui selector #Incorect. Selectorii citesc starea.
+}
+
+::u10-i3-comparison::Ce trebuie să fie adevărat înainte de compararea simplității a două arhitecturi frontend? {
+=Ambele satisfac același comportament observabil și aceleași capabilități necesare. #Corect. Altfel, caracterul incomplet poate părea mai simplu.
+~Niciuna nu are teste. #Incorect. Pentru paritate sunt necesare dovezi.
+~Ambele folosesc Redux Toolkit. #Incorect. Scopul este compararea alternativelor eligibile.
+~Ambele folosesc același număr de fișiere. #Incorect. Numărul fișierelor nu reprezintă paritatea capabilităților.
+}
+
+::u10-i3-multiple-errors::Un thunk citește participantul, apoi înscrierea, apoi sesiunea. Cererea înscrierii eșuează cu HTTP 503. Ce trebuie să se întâmple? {
+=Se întoarce registration_load_failed, se păstrează rezultatul confirmat anterior și nu se cere sesiunea. #Corect. Cererea următoare depinde de un rezultat care nu a fost obținut; adaptorul oferă codul specific operației.
+~Se cere sesiunea folosind un ID inventat. #Incorect. ID-ul sesiunii provine din răspunsul înscrierii, care a eșuat.
+~Se afișează eroarea participantului deoarece aceea a fost prima operație. #Incorect. Participantul a fost încărcat; înscrierea este pasul eșuat.
+~Se pornesc toate trei prin Promise.all indiferent de datele necesare. #Incorect. Cererile ulterioare au nevoie de identificatori întorși de cererile anterioare.
+}

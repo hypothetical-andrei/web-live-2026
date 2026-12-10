@@ -1,0 +1,79 @@
+$CATEGORY: Web Technologies/Unit 09/Intermezzo 1
+
+::u09-i1-route-id::De unde se citește ID-ul notiței în `/notes/n-7/edit`? {
+~Comanda de compilare Vite #Incorect. Infrastructura nu deține identitatea din timpul rulării.
+~Corpul formularului, chiar dacă nu concordă #Incorect. Corpul nu trebuie să suprascrie identitatea căii.
+=Parametrul noteId din calea URL #Corect. Ruta identifică resursa.
+~O variabilă duplicată în starea componentei #Incorect. Aceasta creează o a doua autoritate.
+}
+
+::u09-i1-link::Ce mecanism este preferat pentru navigarea obișnuită vizibilă utilizatorului? {
+~Un trigger al bazei de date #Incorect. Persistența nu navighează browserele.
+~Un `onClick` atașat unui `div` #Incorect. Pierde comportamentul nativ al legăturii.
+~Numai o valoare booleană în starea componentei #Incorect. Lasă URL-ul neschimbat.
+=Un `Link` semantic sau o ancoră #Corect. Păstrează semantica navigării browserului.
+}
+
+::u09-i1-direct-load::O rută de detaliu care funcționează numai după clic din listă are dovezi suficiente pentru deschiderea directă a paginii prin URL. {FALSE #Incorect. Reîmprospătați sau încărcați direct URL-ul de detaliu. #Corect. Reîmprospătați sau încărcați direct URL-ul de detaliu.}
+
+::u09-i1-layout-query::Părintele listei are un Outlet, iar URL-ul conține filter, sort și page. Ce afirmație este corectă? {
+=Outlet afișează copilul selectat de rută, iar parametrii query permit refacerea opțiunilor listei după reîncărcare. #Corect. Rutele compun ecranul, iar URL-ul păstrează opțiunile necesare.
+~Toate rutele copil se afișează simultan în Outlet. #Incorect. Fiecare Outlet afișează copilul potrivit la acel nivel.
+~useState păstrează singur opțiunile listei după reîncărcarea completă. #Incorect. Memoria componentei este refăcută când documentul se reîncarcă.
+~Schimbarea filtrului trebuie să păstreze orice pagină care nu mai există. #Incorect. Resetarea paginii evită o poziție rămasă din filtrarea anterioară.
+}
+
+$CATEGORY: Web Technologies/Unit 09/Intermezzo 2
+
+::u09-i2-confirmation::Când ar trebui un formular de creare să navigheze la noua rută de detaliu? {
+~Numai după ignorarea răspunsului #Incorect. Răspunsul furnizează datele confirmate de server.
+=După ce serverul confirmă crearea și returnează identitatea resursei #Corect. Navigarea urmează confirmării serverului.
+~Ori de câte ori textul nesalvat devine nevidă #Incorect. Intenția validă nu reprezintă persistență confirmată.
+~Imediat ce este apăsat butonul de trimitere #Incorect. Cererea poate eșua.
+}
+
+::u09-i2-failure::Ce ar trebui să se întâmple cu o datele nesalvate ale formularului după eșecul trimiterii? {
+~Să fie copiată în starea confirmată a serverului #Incorect. Eșecul nu a confirmat-o.
+=Să fie păstrată și să se afișeze o stare de eșec accesibilă #Corect. Utilizatorul poate corecta sau reîncerca.
+~Să fie înlocuită imediat cu un șir gol #Incorect. Aceasta pierde munca utilizatorului.
+~Să fie introdusă automat în calea URL #Incorect. Textul ciornei nu este identitatea resursei.
+}
+
+::u09-i2-adapter::Ce responsabilitate aparține unui adaptor HTTP, nu unei componente de prezentare? {
+~Alegerea textului curent al inputului #Incorect. Aceasta este stare locală controlată.
+~Randarea etichetei formularului #Incorect. Aceasta este semantică de prezentare.
+~Declararea arborelui de rute React #Incorect. Rutarea este o preocupare separată a clientului.
+=Verificarea codului HTTP și extragerea datelor din răspunsul API #Corect. Interfața primește operații pentru lucrul cu notițe.
+}
+
+::u09-i2-storage-hook::Două apeluri useLocalStorage folosesc chei diferite: una pentru opțiunile listei și alta pentru modul compact. Ce afirmație este corectă? {
+=Refolosesc logica de salvare, dar au stări React independente; redeschiderea poate reface fiecare valoare salvată pentru aceeași origine a browserului. #Corect. Hook-ul citește la montare; apelurile nu împart o variabilă de stare React.
+~Apelarea aceluiași hook creează automat o singură stare comună. #Incorect. Fiecare apel are propria stare; refolosirea logicii nu înseamnă împărțirea stării.
+~Preferințele salvate sunt transmise cu orice URL copiat. #Incorect. localStorage aparține originii din acest browser, nu parametrilor query ai URL-ului.
+~Scrierile în storage nu pot eșua. #Incorect. Setările și limitele stocării pot împiedica salvarea; pagina trebuie să funcționeze și în memorie.
+}
+
+$CATEGORY: Web Technologies/Unit 09/Intermezzo 3
+
+::u09-i3-deep-link::Ce trebuie să se întâmple înainte ca React Router să poată potrivi o cerere directă `/notes/42`? {
+~Handlerul resursei lipsă trebuie să returneze starea 200. #Incorect. Resursele lipsă rămân lipsă.
+=Serverul de producție trebuie să livreze documentul SPA pentru acea pagină. #Corect. Pachetul trebuie să se încarce înaintea potrivirii pe client.
+~API-ul trebuie să returneze automat notița drept HTML. #Incorect. API-ul și livrarea documentului sunt separate.
+~Browserul trebuie să viziteze mai întâi `/notes`. #Incorect. O pagină accesibilă direct prin URL se inițializează direct.
+}
+
+::u09-i3-asset-fallback::Ar trebui ca `/assets/missing.js` să primească `index.html` de la fallback-ul SPA? {
+~Da; fiecare GET trebuie să primească indexul. #Incorect. Fallback-ul universal strică semantica resurselor.
+~Numai după schimbarea metodei în POST. #Incorect. Cererile care modifică date nu sunt candidate pentru navigarea documentului.
+~Da, dar numai cu tip de conținut JSON. #Incorect. Ar reprezenta în continuare greșit scriptul lipsă.
+=Nu; ar trebui să rămână un răspuns de resursă statică lipsă. #Corect. HTML-ul ar masca eșecul.
+}
+
+::u09-i3-catchall::Fallback-ul SPA al serverului și ruta universală a clientului React îndeplinesc aceeași sarcină. {FALSE #Incorect. Primul livrează documentul; cealaltă afișează mesajul „Pagina nu a fost găsită”. #Corect. Primul livrează documentul; cealaltă afișează mesajul „Pagina nu a fost găsită”.}
+
+::u09-i3-router-type::Browserul deschide /hash/#/notes/42 într-o aplicație cu HashRouter. Ce cale a documentului ajunge la serverul HTTP? {
+=/hash/ #Corect. Fragmentul rămâne în browser; React îl citește după încărcarea documentului.
+~/hash/#/notes/42 #Incorect. Fragmentele URL nu sunt trimise în cererea HTTP.
+~/notes/42 #Incorect. Aceasta este ruta din fragment, nu calea documentului.
+~Nicio cerere la reîncărcarea completă #Incorect. Browserul cere în continuare documentul HTML și resursele sale.
+}

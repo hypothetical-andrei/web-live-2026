@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Țintă ZAP locală</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Țintă ZAP locală</h1>
+      <p>
+        <strong
+          >Intentionally vulnerable local lab. Use only synthetic data. Do not
+          publish this server.</strong
+        >
+      </p>
+      <button id="load">Încărcați pisicile din API-ul REST</button>
+      <ul id="cats"></ul>
+      <h2>Limita de siguranță a previzualizării</h2>
+      <p>
+        The preview inserts untrusted input into HTML. Compare it with the
+        encoded version. Both links are discoverable by a spider.
+      </p>
+      <form action="/preview" method="get">
+        <label
+          >Numele pisicii
+          <input name="name" value="Luna" maxlength="200" /></label
+        ><button>Deschideți previzualizarea vulnerabilă</button>
+      </form>
+      <p>
+        <a id="vulnerable" href="/preview?name=Luna"
+          >Previzualizare vulnerabilă</a
+        >
+        ·
+        <a id="safe" href="/preview-safe?name=Luna">Previzualizare sigură</a>
+      </p>
+      <p id="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

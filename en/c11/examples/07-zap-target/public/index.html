@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local ZAP target</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Local ZAP target</h1>
+      <p>
+        <strong
+          >Intentionally vulnerable local lab. Use only synthetic data. Do not
+          publish this server.</strong
+        >
+      </p>
+      <button id="load">Load cats from the REST API</button>
+      <ul id="cats"></ul>
+      <h2>Preview boundary</h2>
+      <p>
+        The preview inserts untrusted input into HTML. Compare it with the
+        encoded version. Both links are discoverable by a spider.
+      </p>
+      <form action="/preview" method="get">
+        <label
+          >Cat name <input name="name" value="Luna" maxlength="200" /></label
+        ><button>Open vulnerable preview</button>
+      </form>
+      <p>
+        <a id="vulnerable" href="/preview?name=Luna">Vulnerable preview</a> ·
+        <a id="safe" href="/preview-safe?name=Luna">Safe preview</a>
+      </p>
+      <p id="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

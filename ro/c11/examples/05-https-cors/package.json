@@ -1,0 +1,13 @@
+{
+  "name": "lecture-05-https-cors",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test server.test.mjs",
+    "certs": "node generate-certs.mjs"
+  },
+  "dependencies": {
+    "express": "5.1.0"
+  }
+}

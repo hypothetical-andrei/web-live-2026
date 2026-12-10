@@ -1,0 +1,8 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFile } from "node:fs/promises";
+import { cookie, trusted, withFixture } from "./helpers.js";
+
+test("authentication remains a supplied boundary and non-search routes stay healthy", async () => { await withFixture(async (url) => { assert.equal((await fetch(`${url}/api/profile`, { method: "PATCH", headers: { ...trusted, "content-type": "application/json" }, body: "{}" })).status, 401); const update = await fetch(`${url}/api/profile`, { method: "PATCH", headers: { ...trusted, authorization: "Bearer api-alice", "content-type": "application/json" }, body: JSON.stringify({ biography: "API update" }) }); assert.equal(update.status, 200); assert.equal((await fetch(`${url}/profiles/u1`)).status, 200); }); });
+test("malformed JSON, unknown routes, and later requests remain healthy", async () => { await withFixture(async (url) => { assert.equal((await fetch(`${url}/api/profile`, { method: "PATCH", headers: { ...cookie, ...trusted, "content-type": "application/json" }, body: "{" })).status, 400); assert.equal((await fetch(`${url}/missing`)).status, 404); assert.equal((await fetch(`${url}/health`)).status, 200); }); });
+test("dependency and source boundaries remain narrow", async () => { const manifest = JSON.parse(await readFile("package.json", "utf8")); assert.deepEqual(manifest.dependencies, { express: "5.1.0" }); const source = await readFile("src/security-boundary.js", "utf8"); assert.doesNotMatch(source, /development-secret|process\.env|endsWith\(|Access-Control-Allow-Origin[\s\S]{0,80}\*/); const evidence = await readFile("evidence/generated-insecure-boundary.js", "utf8"); assert.match(evidence, /DELIBERATELY INSECURE/); });

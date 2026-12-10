@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Auditul securității profilurilor</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Auditul securității profilurilor</h1>
+      <p>Caută și editează profilul furnizat. Compară cereri cookie cu și fără token CSRF.</p>
+      <section aria-label="Client de browser">
+        <form id="search">
+          <label>Numele conține<input id="term" type="text" value="Alice">
+          </label>
+          <button>Caută</button>
+        </form>
+        <label>Autentificare<select id="auth">
+            <option value="bearer">Fixture Bearer</option>
+            <option value="cookie">Fixture cookie</option>
+          </select>
+        </label>
+        <form id="edit">
+          <label>Biografie<textarea id="biography">Web student</textarea>
+          </label>
+          <label>Token CSRF<input id="csrf" type="text" value="csrf-alice-constant-token">
+          </label>
+          <label class="check">
+            <input id="include-csrf" type="checkbox" checked>Include antetul CSRF</label>
+          <button>Salvează biografia</button>
+        </form>
+        <button type="button" id="preview" >Previzualizează profilul</button>
+        <p>Previzualizarea este izolată prin sandbox; inspectează răspunsul HTML pentru a compara conținutul nesigur cu cel escapat.</p>
+        <iframe id="profile" title="Previzualizarea profilului" sandbox>
+        </iframe>
+      </section>
+      <section>
+        <h2>Răspunsuri</h2>
+        <button type="button" id="clear" >Șterge răspunsurile</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parolă și aplicație de autentificare</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Parolă → aplicație de autentificare → API</h1>
+      <p>
+        Demonstrație locală: Mira folosește
+        <code>violet meadow quiet river</code>. Prima autentificare înrolează o
+        aplicație de autentificare. Repornirea serverului șterge înrolarea;
+        reîncărcarea paginii nu o șterge.
+      </p>
+      <form id="login">
+        <label
+          >Utilizator
+          <input id="username" value="mira" autocomplete="username" /></label
+        ><label
+          >Parolă
+          <input
+            id="password"
+            type="password"
+            value="violet meadow quiet river"
+            autocomplete="current-password" /></label
+        ><button>Verificați parola</button>
+      </form>
+      <section id="enrollment" hidden>
+        <h2>Înrolați aplicația de autentificare</h2>
+        <p>
+          Scanați codul QR cu o aplicație de autentificare sau adăugați manual
+          cheia pentru un cont bazat pe timp: SHA1, șase cifre, 30 de secunde.
+          Confirmați cu un cod din aplicație. Păstrați cheia privată.
+        </p>
+        <img
+          id="qr"
+          alt="Cod QR pentru înrolarea aplicației de autentificare"
+          width="256"
+          height="256"
+        />
+        <p>Cheie de configurare: <code id="secret"></code></p>
+      </section>
+      <form id="verify" hidden>
+        <label
+          >Cod din aplicație
+          <input
+            id="code"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            required /></label
+        ><button>Finalizați MFA</button>
+      </form>
+      <section>
+        <button id="me">Apelați /api/me</button
+        ><button id="cats">Apelați /api/cats</button
+        ><button id="logout">Revocați tokenul</button>
+      </section>
+      <p>
+        Codurile se schimbă la 30 de secunde. După folosirea unui cod, așteptați
+        următorul cod înainte de o nouă autentificare. Cinci încercări eșuate de
+        parolă sau cod blochează contul demonstrativ timp de 30 de secunde. O
+        nouă verificare a parolei înlocuiește verificarea suplimentară în curs.
+      </p>
+      <pre id="result" aria-live="polite"></pre>
+    </main>
+  </body>
+</html>

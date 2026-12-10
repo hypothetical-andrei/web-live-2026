@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTTPS and CORS</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>HTTPS and CORS</h1>
+      <p>
+        The token stays in page memory. Reloading loses it. Local accounts: ada,
+        mira, alex. All use the same disposable password.
+      </p>
+      <form id="login">
+        <label
+          >User
+          <select id="username">
+            <option>ada</option>
+            <option selected>mira</option>
+            <option>alex</option>
+          </select></label
+        ><label
+          >Password
+          <input
+            id="password"
+            type="password"
+            value="violet meadow quiet river"
+            autocomplete="current-password" /></label
+        ><button>Log in</button>
+      </form>
+      <section>
+        <button id="me">Who am I?</button
+        ><button id="logout">Revoke token</button>
+      </section>
+      <pre id="result" aria-live="polite"></pre>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "lecture-fetch-lifecycle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server.js",
+    "server": "node server.js",
+    "test": "node --test check.test.js"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "2.12.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-redux": "9.3.0",
+    "express": "5.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.0.5",
+    "vite": "8.2.1"
+  }
+}

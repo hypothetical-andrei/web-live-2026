@@ -1,0 +1,55 @@
+{
+  "tool": "OWASP ZAP",
+  "version": "2.17.1",
+  "container": "ghcr.io/zaproxy/zaproxy:stable",
+  "containerDigest": "sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+  "target": "http://127.0.0.1:4307",
+  "verifiedAlerts": [
+    {
+      "ruleId": "40012",
+      "riskCode": "3",
+      "instances": [
+        {
+          "uri": "http://127.0.0.1:4307/preview?name=%3C%2Fp%3E%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E%3Cp%3E",
+          "parameter": "name"
+        }
+      ]
+    },
+    {
+      "ruleId": "10038",
+      "riskCode": "2",
+      "instances": [
+        {
+          "uri": "http://127.0.0.1:4307",
+          "parameter": ""
+        },
+        {
+          "uri": "http://127.0.0.1:4307/",
+          "parameter": ""
+        },
+        {
+          "uri": "http://127.0.0.1:4307/preview?name=Luna",
+          "parameter": ""
+        }
+      ]
+    },
+    {
+      "ruleId": "10020",
+      "riskCode": "2",
+      "instances": [
+        {
+          "uri": "http://127.0.0.1:4307",
+          "parameter": "x-frame-options"
+        },
+        {
+          "uri": "http://127.0.0.1:4307/",
+          "parameter": "x-frame-options"
+        },
+        {
+          "uri": "http://127.0.0.1:4307/preview?name=Luna",
+          "parameter": "x-frame-options"
+        }
+      ]
+    }
+  ]
+}

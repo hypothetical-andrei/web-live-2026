@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f5f9; color: #17243a; font: 1rem/1.5 system-ui, sans-serif; }
+main { max-width: 64rem; margin: auto; padding: 2rem 1rem; }
+h1 { line-height: 1.2; }
+section { background: white; border: 1px solid #c4cede; border-radius: .5rem; padding: 1.25rem; margin-block: 1rem; }
+form, .actions { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; margin-block: 1rem; }
+label { display: flex; flex-direction: column; gap: .3rem; }
+label.check { flex-direction: row; align-items: center; }
+input, select, textarea, button { font: inherit; padding: .5rem; max-width: 100%; }
+textarea { width: min(100%, 34rem); min-height: 6rem; }
+button { cursor: pointer; border: 1px solid #194d95; border-radius: .25rem; background: #eaf1ff; color: #123964; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #9b4d00; outline-offset: 3px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #142038; color: #eef3ff; padding: 1rem; min-height: 7rem; max-height: 30rem; overflow: auto; }
+output { display: block; font-weight: 600; }
+iframe { width: 100%; min-height: 14rem; border: 1px solid #aab8cf; }

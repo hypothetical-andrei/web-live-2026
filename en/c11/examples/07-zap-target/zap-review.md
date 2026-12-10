@@ -1,0 +1,12 @@
+# OWASP ZAP walkthrough — local vulnerable target
+
+1. Start the target at `http://127.0.0.1:4307`. In ZAP Desktop, create a fresh session and use **Safe mode** initially. Through **Manual Explore**, launch a proxied browser for that URL. Load the cat list and follow the preview links so History contains the actual requests.
+2. Define a context containing only `http://127\.0\.0\.1:4307/.*`, and mark it in scope. This is a separate origin from the other examples. Keep unrelated applications out of scope. See [contexts](https://www.zaproxy.org/docs/desktop/start/features/contexts/).
+3. Inspect the ordinary `/preview?name=Luna` response. The name is in HTML, and the unsafe response lacks CSP/anti-framing headers. Passive inspection can identify missing-header findings, but proving reflected XSS requires attack input and interpretation of its output context.
+4. Switch to **Protected mode** before replay or active testing: Safe mode also blocks request resending. Verify that only this disposable target is in scope. Run the traditional spider and a scoped active scan. The GET form and preview links expose the parameter to the scanner. No credential/session configuration is needed for this public target. [ZAP modes](https://www.zaproxy.org/docs/desktop/start/features/modes/).
+5. Inspect a reflected-XSS alert (rule **40012**). Open its request and response, identify the `name` input and the resulting HTML, and check the alert’s evidence. Use the harmless DOM-marker payload from the README for manual browser confirmation. Missing anti-clickjacking protection (**10020**) is a separate passive finding.
+6. Repeat the same input at `/preview-safe`. It is encoded as text; its response also sets CSP and X-Frame-Options. Keep the distinction between fixing the injection and adding another defensive layer. The remaining deliberately vulnerable routes mean a whole-target report will still contain findings.
+
+Record: request → response context → observed execution/risk → responsible line → safe comparison. Keep reports local; they can contain attack requests and any data entered during testing. The application is disposable and contains no real accounts. Active scanning sends attack inputs; restrict it to this authorized local target.
+
+The separate [audit-trail example](../06-audit-trail/) records application outcomes with Winston. It is not the vulnerable scanner target. Tests of ownership and business policy remain necessary even when a scanner finds no issues.

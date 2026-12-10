@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Login and protected requests</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Login and protected requests</h1>
+      <p>Log in, request your profile, then revoke the token and repeat the request.</p>
+      <section aria-label="Browser client">
+        <form id="login">
+          <label>Account<select id="email">
+              <option>ada@example.test</option>
+              <option>mira@example.test</option>
+              <option>alex@example.test</option>
+            </select>
+          </label>
+          <label>Password<input id="password" type="password" value="correct horse">
+          </label>
+          <button id="login-button">Log in</button>
+        </form>
+        <output id="state" role="status">No token</output>
+        <div class="actions">
+          <button type="button" id="me" >Current user</button>
+          <button type="button" id="revoke" >Revoke token</button>
+          <button type="button" id="forget" >Forget token</button>
+        </div>
+      </section>
+      <section>
+        <h2>Responses</h2>
+        <button type="button" id="clear" >Clear responses</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

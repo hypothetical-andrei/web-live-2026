@@ -1,0 +1,79 @@
+$CATEGORY: Web Technologies/Unit 10/Intermezzo 1
+
+::u10-i1-derived::Where should an unread count calculated from notifications normally live? {
+~In mutable module-global state #Incorrect. That breaks isolation.
+=As a derived value or selector #Correct. Notifications remain the authority.
+~As separately synchronized state #Incorrect. That creates two authorities.
+~In the route parameter #Incorrect. Count is not resource identity.
+}
+
+::u10-i1-lift::When should state be lifted? {
+~Whenever a component has any state #Incorrect. Local state is often appropriate.
+~To avoid writing callback props #Incorrect. Callbacks make intent explicit.
+~Whenever Redux is installed #Incorrect. Dependency presence is not an ownership fact.
+=When multiple sibling branches need one coordinated owner #Correct. Use their nearest common owner.
+}
+
+::u10-i1-reducer::Using `useReducer` automatically makes state application-global. {FALSE #Incorrect. Ownership remains with the component/provider that calls it. #Correct. Ownership remains with the component/provider that calls it.}
+
+::u10-i1-context-reducer::A notifications provider calls useReducer and exposes state and dispatch through Context. A list and summary consume those contexts. What happens when the list dispatches a read action? {
+=The provider reducer computes new state, and both consumers read that shared result. #Correct. Consumer hooks read context; they do not create separate reducer instances.
+~Each consumer creates its own unrelated reducer state. #Incorrect. The provider called useReducer; both consumers read that provider's value.
+~Context automatically creates a Redux middleware chain. #Incorrect. Context distributes values and does not provide Redux middleware.
+~The summary must store a separate unread count to stay synchronized. #Incorrect. Derive the count from the shared items instead of duplicating state.
+}
+
+$CATEGORY: Web Technologies/Unit 10/Intermezzo 2
+
+::u10-i2-redux-threshold::Which fact most strongly supports centralized application state? {
+=Normalized entities are shared across several routes with coordinated async transitions. #Correct. This is a real coordination domain.
+~The team wants to remove every prop. #Incorrect. Explicit props remain useful boundaries.
+~One input draft is used by one form. #Incorrect. Keep it local.
+~The application has many CSS files. #Incorrect. Styling size does not decide state ownership.
+}
+
+::u10-i2-selector::What should a selector normally do? {
+=Derive a read view from authoritative store state #Correct. It avoids duplicated synchronized values.
+~Render JSX inside the slice #Incorrect. Presentation remains separate.
+~Interpret raw HTTP status codes #Incorrect. That belongs at the adapter boundary.
+~Mutate entities while a component renders #Incorrect. Reads should not change state.
+}
+
+::u10-i2-normalize::Every small one-use array must be normalized into IDs and entities. {FALSE #Incorrect. Normalize when identity and multi-view coordination justify it. #Correct. Normalize when identity and multi-view coordination justify it.}
+
+::u10-i2-basic-slice::In a basic slice made with createSlice, which statement correctly separates our code from Toolkit’s generated code? {
+~Toolkit infers how to add and read notifications from the initial state #Incorrect. The domain transitions must be defined explicitly.
+=We write the case reducers; Toolkit generates matching action creators and assembles the slice reducer #Correct. Immer supports draft updates inside those case reducers.
+~Components must directly mutate the store’s items array #Incorrect. Components dispatch actions; reducers calculate the next state.
+~An entity adapter is required before a slice can update an array #Incorrect. Plain arrays and hand-written reducers work without normalization.
+}
+
+$CATEGORY: Web Technologies/Unit 10/Intermezzo 3
+
+::u10-i3-request-id::Why record a current request ID in async state? {
+~To make every request synchronous #Incorrect. Identity does not block concurrency.
+~To replace server resource IDs #Incorrect. Request and entity identity differ.
+~To avoid all error handling #Incorrect. Current failures still need representation.
+=To prevent an older settlement from overwriting newer state #Correct. Only the current owner publishes.
+}
+
+::u10-i3-adapter::Where should raw fetch paths and HTTP envelope interpretation live? {
+~Inside route IDs #Incorrect. URLs own navigation identity.
+~Inside JSX rendering #Incorrect. Rendering must stay pure.
+=In an injected effect/API adapter #Correct. State and presentation consume domain-shaped operations.
+~Inside every selector #Incorrect. Selectors read state.
+}
+
+::u10-i3-comparison::What must be true before comparing two frontend architectures for simplicity? {
+=Both satisfy the same observable behavior and required capabilities. #Correct. Otherwise incompleteness can look simpler.
+~Neither has tests. #Incorrect. Evidence is required for parity.
+~Both use Redux Toolkit. #Incorrect. The purpose is to compare eligible alternatives.
+~Both use the same number of files. #Incorrect. File count is not capability parity.
+}
+
+::u10-i3-multiple-errors::A thunk reads participant, then registration, then session. The registration request fails with HTTP 503. What should happen? {
+=Return registration_load_failed, keep the previous confirmed result and do not request the session. #Correct. The next request depends on a result that was not obtained; the adapter supplies the operation-specific error code.
+~Request the session anyway using an invented ID. #Incorrect. The session ID comes from the failed registration response.
+~Show a participant error because that was the first operation. #Incorrect. Participant succeeded; registration is the failed step.
+~Start all three requests with Promise.all regardless of their inputs. #Incorrect. The later requests need identifiers returned by earlier requests.
+}

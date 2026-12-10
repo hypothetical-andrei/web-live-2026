@@ -1,0 +1,89 @@
+$CATEGORY: Web Technologies/Unit 11/Intermezzo 1
+
+::u11-i1-principal-source::În exemplele locale cu token Bearer, ce sursă stabilește rolul curent al utilizatorului pentru o cerere protejată? {
+~Câmpul role din corpul JSON #Incorect. Solicitantul poate modifica acest câmp.
+=Contul curent de pe server, încărcat după verificarea credențialei #Corect. Identitatea și rolurile provin din date verificate de pe server.
+~Vizibilitatea unui buton de administrare #Incorect. Interfața nu aplică regula de acces a API-ului.
+~Doar antetul Origin #Incorect. O origine nu autentifică un utilizator.
+}
+
+::u11-i1-revocation::Un API verifică fiecare token opac față de starea de pe server, la fiecare cerere. Tokenul este revocat după o cerere reușită. Ce trebuie să primească următoarea cerere protejată cu acel token? {
+~200 deoarece o cerere anterioară a reușit #Incorect. Succesul anterior nu autentifică o cerere ulterioară.
+~403 deoarece utilizatorul nu deține pisici #Incorect. Autentificarea invalidă diferă de refuzul unei resurse.
+~200 dacă în corp apare ID-ul corect al utilizatorului #Incorect. O identitate declarată de client nu revalidează o credențială revocată.
+=401 deoarece credențiala nu mai este acceptabilă #Corect. Revocarea este verificată din nou la cererea următoare.
+}
+
+::u11-i1-reload::Un SPA păstrează singurul său token Bearer în memoria paginii. Reîncărcarea îl pierde și nu se emite alt token. Ce rezultă? {
+=SPA-ul nu mai poate prezenta tokenul, dar înregistrarea de pe server poate fi încă validă #Corect. Pierderea copiei din client și revocarea pe server sunt evenimente diferite.
+~Tokenul este revocat automat pe server #Incorect. Reîncărcarea nu apelează ruta de revocare.
+~Serverul trebuie să accepte în schimb un rol din local storage #Incorect. Preferințele și afirmațiile clientului nu sunt credențiale.
+~Cererea următoare este autentificată de succesul paginii precedente #Incorect. Fiecare cerere protejată necesită o credențială acceptabilă.
+}
+
+::u11-i1-expiry-boundary::Un token are expiresAt la 12\:00\:00. Ceasul serverului arată exact 12\:00\:00 la verificarea cererii. Contul este activ și tokenul nu este revocat. Cum trebuie să răspundă middleware-ul de autentificare din exemplu? {
+~Îl acceptă până se încheie cronometrul browserului #Incorect. Browserul nu stabilește valabilitatea credențialei pe server.
+~Returnează 403 deoarece a expirat proprietatea #Incorect. Acest eșec privește autentificarea, înainte de verificarea proprietarului.
+=Returnează 401 deoarece momentul expirării a fost deja atins #Corect. Tokenul este valid doar cât expiresAt este ulterior momentului curent de pe server.
+~Îl acceptă deoarece doar momentele ulterioare lui expiresAt sunt invalide #Incorect. Și momentul exact al expirării este refuzat.
+}
+
+$CATEGORY: Web Technologies/Unit 11/Intermezzo 2
+
+::u11-i2-composition::member acordă cats\:read. cat-admin moștenește member și acordă cats\:edit\:own. auditor acordă audit\:read. Ce permite atribuirea rolurilor cat-admin și auditor? {
+~Modificarea oricărei pisici #Incorect. Un drept pentru resurse proprii nu este un drept pentru orice resursă.
+~Doar audit\:read deoarece ultimul rol îl înlocuiește pe primul #Incorect. Exemplul reunește rolurile, nu le înlocuiește.
+~Orice permisiune al cărei nume conține admin #Incorect. Numele rolurilor nu acordă privilegii universale.
+=Reunirea permisiunilor cats\:read, cats\:edit\:own și audit\:read #Corect. Compunerea combină drepturi explicite, fără să extindă domeniul lor.
+}
+
+::u11-i2-ownership::Alex are cats\:edit\:own. Pisica încărcată din stocarea serverului îi aparține Mirei, dar corpul PATCH declară că ownerId este Alex. Poate continua redenumirea? {
+~Da, deoarece corpul trimite ID-ul solicitantului ca proprietar #Incorect. Corpul este o afirmație necontrolată, nu un transfer de proprietate.
+=Nu; comparați proprietarul stocat cu identitatea autentificată #Corect. Permisiunea pentru funcție există, dar relația de proprietate necesară lipsește.
+~Da, deoarece fiecare administrator deține toate pisicile #Incorect. Administrarea este un drept, nu proprietatea asupra tuturor înregistrărilor.
+~Da, dacă butonul de redenumire este vizibil #Incorect. Starea interfeței nu acordă acces la resursă.
+}
+
+::u11-i2-guard-order::Un router API necesită autentificare, o verificare opțională de rol pentru întregul router și verificări de permisiune/proprietar pentru anumite endpoint-uri. Ce ordine corespunde cursului? {
+~Rulați handler-ul, apoi autentificați înainte de returnarea JSON-ului #Incorect. Operația poate modifica deja datele înainte de refuz.
+~Lăsați SPA-ul să verifice rolurile, apoi rulați doar handler-ul #Incorect. Clienții nu pot aplica politica de acces a serverului.
+=Începeți cu router.use(authenticate), apoi verificarea de rol pe router dacă este necesară, apoi verificările endpoint-ului și handler-ul #Corect. Identitatea este stabilită înainte de autorizare, iar refuzul oprește operația.
+~Verificați rolul din corp înainte de token #Incorect. Rolul declarat de solicitant nu este o identitate de încredere.
+}
+
+::u11-i2-password-kdf::De ce folosim o funcție de derivare costisitoare cu salt pentru parole, dar SHA-256 pentru tokenurile de 32 de octeți generate criptografic aleatoriu în exemple? {
+=Parolele alese de oameni permit încercări offline; tokenurile generate au deja entropie mare #Corect. Alegerea depinde de generarea secretului și de modul de atac.
+~Salturile sunt parole secrete ale bazei de date #Incorect. Salturile se stochează cu hash-urile și nu sunt chei secrete.
+~HTTPS elimină necesitatea hash-ului tokenului #Incorect. TLS și protejarea credențialelor stocate rezolvă probleme diferite.
+~Un hash rapid fără salt este la fel de potrivit pentru parole alese de oameni #Incorect. Încercările offline necesită o funcție de derivare a parolelor intenționat costisitoare.
+}
+
+$CATEGORY: Web Technologies/Unit 11/Intermezzo 3
+
+::u11-i3-mfa::Un cont are deja o aplicație de autentificare înrolată. Parola corespunde hash-ului cu salt, dar codul din aplicație este greșit. Ce trebuie să se întâmple în fluxul cu doi factori? {
+~Emiteți un token API, dar ascundeți interfața protejată până apare un cod valid #Incorect. Un atacator poate apela direct API-ul cu acel token.
+~Acceptați ID-ul verificării în curs ca token Bearer pentru API #Incorect. Verificarea intermediară nu este un token de acces.
+~Emiteți tokenul deoarece verificarea hash-ului cu salt oferă deja ambii factori #Incorect. Hash-ul parolei protejează credențiala stocată; nu dovedește posesia aplicației de autentificare.
+=Refuzați codul, numărați eșecul și nu emiteți tokenul API #Corect. Doar verificarea reușită a celui de-al doilea factor încheie autentificarea.
+}
+
+::u11-i3-oidc-token::Un SPA public folosește authorization code cu PKCE și OpenID Connect. Ce pereche finalizează corect schimbul și apelează API-ul REST? {
+~Schimbați codul folosind verificatorul PKCE, apoi trimiteți ID token ca Bearer către API #Incorect. Verificatorul este potrivit, dar ID token dovedește identitatea pentru client, nu accesul la API.
+=Schimbați codul folosind verificatorul PKCE, apoi trimiteți tokenul de acces destinat API-ului ca Bearer #Corect. PKCE leagă schimbul codului; API-ul validează separat tokenul de acces destinat lui.
+~Includeți un secret confidențial al clientului în SPA, apoi trimiteți tokenul de acces #Incorect. Un secret distribuit browserelor nu poate rămâne confidențial; fluxul pentru client public folosește PKCE.
+~Trimiteți codul din aplicația de autentificare ca Bearer în loc să schimbați codul de autorizare #Incorect. Al doilea factor încheie autentificarea la furnizor; nu este un token de acces la API.
+}
+
+::u11-i3-transport-cors::Browserul are încredere în certificatul HTTPS al API-ului. Originea SPA-ului este permisă de CORS, iar verificarea prealabilă reușește. Cererea efectivă către un endpoint protejat nu are token Bearer. Ce trebuie să returneze API-ul? {
+~200 deoarece HTTPS autentifică utilizatorul #Incorect. Verificarea certificatului autentifică serverul, nu utilizatorul aplicației.
+~200 deoarece lista CORS acordă acces utilizatorului #Incorect. CORS permite citirea răspunsului în browser, nu acordă permisiuni utilizatorului.
+=401; verificările transportului și citirii răspunsului nu înlocuiesc autentificarea utilizatorului #Corect. Browserul poate citi răspunsul pentru originea permisă, inclusiv acest refuz de autentificare.
+~Un eșec TLS deoarece lipsește antetul Authorization #Incorect. Conexiunea TLS poate reuși chiar dacă aplicația refuză cererea neautentificată.
+}
+
+::u11-i3-audit-zap::Ce pereche descrie corect înregistrarea de audit a unei cereri autentificate și ținta ZAP vulnerabilă separată? {
+=Auditul pune în coadă identitatea verificată din req.user și rezultatul procesării înainte de răspuns; ZAP oferă o cerere și un răspuns care arată XSS-ul reflectat #Corect. Istoricul de audit și găsirea vulnerabilităților au scopuri diferite. Punerea în coadă nu garantează fsync sau livrarea.
+~Auditul preia autorul din corpul cererii; ZAP confirmă identitatea acelui autor #Incorect. Autorul trebuie să provină din autentificare; scannerul nu stabilește identitatea din aplicație.
+~Auditul înregistrează doar cererile reușite după trimitere; verificările de proprietate eșuate nu trebuie să lase evenimente #Incorect. Middleware-ul final înregistrează rezultatele înainte de trimitere, inclusiv refuzurile și erorile fără detalii interne.
+~Rotația fișierelor repară XSS-ul reflectat, deci previzualizarea nu mai necesită codificarea ieșirii #Incorect. Retenția gestionează fișierele; codificarea rezolvă separat injectarea în HTML.
+}

@@ -1,0 +1,43 @@
+body {
+  font:
+    18px/1.5 system-ui,
+    sans-serif;
+  background: #f2f5f8;
+  color: #17263b;
+  margin: 0;
+}
+main {
+  max-width: 860px;
+  padding: 2rem;
+  margin: auto;
+}
+form,
+section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+label {
+  display: grid;
+}
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.5rem;
+}
+button {
+  cursor: pointer;
+}
+[hidden] {
+  display: none;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #fff;
+  padding: 1rem;
+  min-height: 8rem;
+}
